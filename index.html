@@ -1,0 +1,545 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>نموذج اختبار · الوحدة الرابعة الطقس · خامس ابتدائي</title>
+<meta name="description" content="نموذج اختبار على الوحدة الرابعة «الطقس» لخامس ابتدائي: أربعون سؤالًا اختيار من متعدد على الفصل السابع والفصل الثامن، تصحيح فوري، ونتيجة ومراجعة في الآخر.">
+<link rel="stylesheet" href="fonts-kufi.css">
+<link rel="stylesheet" href="fonts-naskh.css">
+<style>
+html, body { margin: 0; min-height: 100%; }
+body { background: var(--st-cream); color: var(--st-ink); font-family: var(--st-naskh); -webkit-text-size-adjust: 100%; }
+
+:root {
+    --st-cream: #fbf5e9;
+    --st-surface: #fffdf6;
+    --st-teal: #12403f;
+    --st-ink: #1b2a2a;
+    --st-gold: #c9922e;
+    --st-rule: #e2ded2;
+    --st-red: #a8261c;
+    --st-kufi: "Storms Kufi", "Noto Kufi Arabic", "Dubai", system-ui, sans-serif;
+    --st-naskh: "Storms Naskh", "Noto Naskh Arabic", "Geeza Pro", "Times New Roman", serif;
+    background: var(--st-cream);
+    color: var(--st-ink);
+    font-family: var(--st-naskh);
+}
+
+.card { max-width: 720px; margin: 0 auto; padding: 24px 20px 44px; }
+
+.head { display: flex; flex-direction: column; gap: 14px; padding-bottom: 18px; border-bottom: 1.5px solid var(--st-teal); }
+
+.head h1 {
+    margin: 0;
+    font-family: var(--st-kufi);
+    font-weight: 700;
+    font-size: 30px;
+    line-height: 1.4;
+    color: var(--st-teal);
+}
+
+.fact {
+    margin: 0;
+    font-family: var(--st-kufi);
+    font-weight: 600;
+    font-size: 12px;
+    color: var(--st-teal);
+    opacity: 0.75;
+}
+
+.intro {
+    margin: 0;
+    font-family: var(--st-naskh);
+    font-size: 15px;
+    line-height: 1.9;
+    color: var(--st-ink);
+}
+
+.closing {
+    margin-top: 26px;
+    font-family: var(--st-kufi);
+    font-size: 11px;
+    color: var(--st-ink);
+    opacity: 0.55;
+}
+
+.exam, .exam *, .exam *::before, .exam *::after { box-sizing: border-box; }
+
+.exam {
+    max-width: 640px;
+    margin: 26px auto 0;
+    font-family: var(--st-naskh);
+    color: var(--st-ink);
+}
+
+.exam-badge {
+    display: inline-block;
+    margin: 0 0 14px;
+    padding: 6px 16px;
+    border-radius: 999px;
+    background: var(--st-gold);
+    color: #1b2a2a;
+    font-family: var(--st-kufi);
+    font-weight: 600;
+    font-size: 13px;
+    line-height: 1.4;
+}
+
+.exam-lead { margin: 0 0 20px; font-size: 16px; line-height: 1.95; }
+
+.exam-primary, .exam-secondary {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 52px;
+    padding: 12px 20px;
+    border-radius: 999px;
+    font-family: var(--st-kufi);
+    font-weight: 600;
+    font-size: 16px;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: background-color 120ms ease, color 120ms ease, border-color 120ms ease;
+}
+
+.exam-primary { border: 1.5px solid var(--st-teal); background: var(--st-teal); color: var(--st-cream); }
+.exam-primary:hover { background: #0d3130; border-color: #0d3130; }
+.exam-secondary { margin-top: 12px; border: 1.5px solid var(--st-teal); background: transparent; color: var(--st-teal); }
+.exam-secondary:hover { background: rgba(18, 64, 63, 0.06); }
+
+.exam-primary:focus-visible, .exam-secondary:focus-visible, .exam-option:focus-visible {
+    outline: 2px solid var(--st-teal);
+    outline-offset: 3px;
+}
+
+/* Progress */
+.exam-progress { margin-bottom: 18px; }
+.exam-progress-line { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
+.exam-count, .exam-score-live { font-family: var(--st-kufi); font-size: 12px; font-weight: 600; color: var(--st-teal); }
+.exam-score-live { opacity: 0.6; }
+.exam-bar { height: 6px; border-radius: 999px; background: #e7e0d2; overflow: hidden; }
+.exam-bar-fill { display: block; height: 100%; border-radius: 999px; background: var(--st-teal); transition: width 220ms ease; }
+
+/* Question */
+.exam-section { margin: 0 0 8px; font-family: var(--st-kufi); font-size: 11.5px; font-weight: 600; color: var(--st-gold); }
+.exam-question { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 16px; }
+.exam-chip {
+    flex: 0 0 auto;
+    display: grid;
+    place-items: center;
+    min-width: 26px;
+    height: 26px;
+    padding: 0 6px;
+    margin-top: 4px;
+    border-radius: 7px;
+    background: var(--st-teal);
+    color: var(--st-cream);
+    font-family: var(--st-kufi);
+    font-size: 13px;
+    font-weight: 600;
+}
+.exam-prompt { margin: 0; font-family: var(--st-naskh); font-size: 19px; font-weight: 600; line-height: 1.8; color: var(--st-ink); }
+
+/* Options */
+.exam-options { display: grid; gap: 10px; }
+.exam-option {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    min-height: 56px;
+    padding: 12px 14px;
+    border: 1px solid var(--st-rule);
+    border-radius: 14px;
+    background: var(--st-surface);
+    color: var(--st-ink);
+    font-family: var(--st-naskh);
+    font-size: 17px;
+    line-height: 1.7;
+    text-align: start;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: border-color 120ms ease, background-color 120ms ease, opacity 120ms ease;
+}
+.exam-option:hover { border-color: #c9c2b0; }
+.exam-option.is-muted { opacity: 0.55; }
+.exam-option.is-correct { border-color: var(--st-teal); background: #e9efe8; opacity: 1; }
+.exam-option.is-wrong { border-color: var(--st-red); background: #f7e8e3; opacity: 1; }
+.exam-letter {
+    flex: 0 0 auto;
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    background: #eee7d8;
+    color: var(--st-teal);
+    font-family: var(--st-kufi);
+    font-size: 14px;
+    font-weight: 600;
+}
+.exam-option.is-correct .exam-letter { background: var(--st-teal); color: var(--st-cream); }
+.exam-option.is-wrong .exam-letter { background: var(--st-red); color: var(--st-cream); }
+.exam-option-text { flex: 1 1 auto; }
+.exam-mark { flex: 0 0 auto; font-size: 15px; font-weight: 600; color: var(--st-teal); }
+.exam-option.is-wrong .exam-mark { color: var(--st-red); }
+
+/* Feedback */
+.exam-feedback { min-height: 30px; margin: 14px 0 16px; }
+.exam-hint { margin: 0; font-family: var(--st-kufi); font-size: 11.5px; color: var(--st-ink); opacity: 0.5; }
+.exam-good, .exam-bad { margin: 0; font-size: 15px; line-height: 1.8; }
+.exam-good { color: var(--st-teal); font-weight: 600; }
+.exam-bad { color: var(--st-red); font-weight: 600; }
+
+/* Score */
+.exam-total { display: flex; align-items: baseline; gap: 8px; margin: 0 0 6px; font-family: var(--st-kufi); color: var(--st-teal); }
+.exam-total b { font-size: 46px; font-weight: 700; line-height: 1.1; }
+.exam-total span { font-size: 16px; font-weight: 600; opacity: 0.7; }
+.exam-percent { margin: 0 0 14px; font-family: var(--st-kufi); font-size: 13px; font-weight: 600; color: var(--st-ink); opacity: 0.6; }
+.exam-verdict { margin: 0 0 20px; font-size: 16px; line-height: 1.9; }
+
+.exam-sections { margin: 0 0 18px; padding: 0; list-style: none; display: grid; gap: 8px; }
+.exam-sections li {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 14px;
+    border: 1px solid var(--st-rule);
+    border-radius: 12px;
+    background: var(--st-surface);
+    font-size: 14px;
+    line-height: 1.7;
+}
+.exam-sections b { font-family: var(--st-kufi); font-size: 14px; color: var(--st-teal); white-space: nowrap; }
+
+.exam-dots { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 4px; margin-bottom: 18px; }
+.exam-dot { aspect-ratio: 1; border-radius: 3px; background: #e7e0d2; }
+.exam-dot.is-right { background: var(--st-teal); }
+.exam-dot.is-wrong { background: var(--st-red); opacity: 0.75; }
+
+/* Review */
+.exam-review-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+.exam-review-head h2 { margin: 0; font-family: var(--st-kufi); font-size: 18px; color: var(--st-teal); }
+.exam-review-count { font-family: var(--st-kufi); font-size: 12px; font-weight: 600; color: var(--st-ink); opacity: 0.6; }
+
+.exam-item { margin: 0 0 14px; padding: 14px; border: 1px solid var(--st-rule); border-radius: 14px; background: var(--st-surface); }
+.exam-item.is-wrong { border-color: #e0bdb6; background: #fdf6f3; }
+.exam-item-head { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 10px; }
+.exam-item-num {
+    flex: 0 0 auto;
+    display: grid;
+    place-items: center;
+    min-width: 24px;
+    height: 24px;
+    padding: 0 6px;
+    border-radius: 7px;
+    background: #eee7d8;
+    color: var(--st-teal);
+    font-family: var(--st-kufi);
+    font-size: 12px;
+    font-weight: 600;
+}
+.exam-item.is-wrong .exam-item-num { background: var(--st-red); color: var(--st-cream); }
+.exam-item-q { margin: 0; font-size: 16px; font-weight: 600; line-height: 1.8; }
+.exam-item-section { margin: 0 0 10px; font-family: var(--st-kufi); font-size: 10.5px; font-weight: 600; color: var(--st-gold); }
+.exam-item-rows { display: grid; gap: 6px; }
+.exam-row { display: flex; align-items: flex-start; gap: 8px; font-size: 14.5px; line-height: 1.75; }
+.exam-row-letter {
+    flex: 0 0 auto;
+    display: grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    margin-top: 2px;
+    border-radius: 6px;
+    background: #eee7d8;
+    color: var(--st-teal);
+    font-family: var(--st-kufi);
+    font-size: 11.5px;
+    font-weight: 600;
+}
+.exam-row.is-correct .exam-row-letter { background: var(--st-teal); color: var(--st-cream); }
+.exam-row.is-wrong .exam-row-letter { background: var(--st-red); color: var(--st-cream); }
+.exam-row-tag { flex: 0 0 auto; font-family: var(--st-kufi); font-size: 10.5px; font-weight: 600; opacity: 0.75; margin-top: 4px; }
+.exam-row.is-correct .exam-row-tag { color: var(--st-teal); }
+.exam-row.is-wrong .exam-row-tag { color: var(--st-red); }
+
+/* Her credit and the source note */
+.exam-credit { margin-top: 26px; padding-top: 20px; border-top: 1px solid var(--st-rule); text-align: center; }
+.exam-credit-name { margin: 0 0 2px; font-family: var(--st-kufi); font-size: 15px; font-weight: 600; color: var(--st-teal); }
+.exam-credit-line { margin: 0 0 16px; font-size: 13px; color: var(--st-ink); opacity: 0.65; }
+.exam-source { margin: 10px 0 0; font-family: var(--st-kufi); font-size: 12px; line-height: 1.8; color: var(--st-ink); opacity: 0.55; }
+
+@media (min-width: 768px) {
+    .card { padding: 36px 36px 56px; }
+    .head h1 { font-size: 34px; }
+    .exam-prompt { font-size: 21px; }
+    .exam-option { font-size: 17px; padding: 14px 18px; }
+    .exam-total b { font-size: 54px; }
+}
+</style>
+</head>
+<body>
+<main class="card">
+    <header class="head">
+        <h1>الطقس</h1>
+        <p class="fact">٤٠ سؤالًا · خامس ابتدائي · الوحدة الرابعة</p>
+        <p class="intro" id="intro">نموذج اختبار على الوحدة الرابعة «الطقس»: الفصل السابع نماذج الطقس والفصل الثامن العواصف والمناخ. أربعون سؤالًا اختيار من متعدد على الدروس الأربعة، تعرف صحة كل إجابة في الحال، والنتيجة والمراجعة في الآخر.</p>
+    </header>
+    <div class="exam" id="app"></div>
+    <footer class="closing">لا تسجيل ولا تحميل. النموذج يعمل على الموبايل والكمبيوتر.</footer>
+</main>
+<script>
+const QUESTIONS = [
+{"section": "الدرس الأول: الغلاف الجوي والطقس", "prompt": "كم عدد طبقات الغلاف الجوي؟", "options": ["ثلاث طبقات", "أربع طبقات", "خمس طبقات", "ست طبقات"], "answer": 2},
+{"section": "الدرس الأول: الغلاف الجوي والطقس", "prompt": "الطبقة التي تحدث فيها أحوال الطقس من طبقات الغلاف الجوي هي:", "options": ["الستراتوسفير", "الميزوسفير", "الإكسوسفير (الغلاف الخارجي)", "التروبوسفير (طبقة الطقس)"], "answer": 3},
+{"section": "الدرس الأول: الغلاف الجوي والطقس", "prompt": "يتراوح سمك طبقة التروبوسفير بين:", "options": ["٨ كم فوق قطبي الأرض و١٨ كم فوق المناطق الاستوائية", "١٨ كم فوق قطبي الأرض و٨ كم فوق المناطق الاستوائية", "٥٠ كم في كل مكان", "٦٤٠ كم فوق قطبي الأرض"], "answer": 0},
+{"section": "الدرس الأول: الغلاف الجوي والطقس", "prompt": "يمتد الغلاف الجوي من سطح الأرض إلى ارتفاع يصل إلى نحو:", "options": ["١٠ كم", "١٠٠ كم", "٦٤٠ كم", "١٠٠٠ كم"], "answer": 3},
+{"section": "الدرس الأول: الغلاف الجوي والطقس", "prompt": "الضغط الجوي هو:", "options": ["القوة الواقعة على مساحة معينة بفعل وزن عمود الهواء فوقها", "كمية بخار الماء الموجودة في الهواء", "سرعة الرياح في طبقة التروبوسفير", "ارتفاع الغيوم عن سطح الأرض"], "answer": 0},
+{"section": "الدرس الأول: الغلاف الجوي والطقس", "prompt": "ما مقدار الضغط الجوي عند مستوى سطح البحر؟", "options": ["٠,٧٦ بار", "١,٠٣ بار", "٥ بار", "١٠ بار"], "answer": 1},
+{"section": "الدرس الأول: الغلاف الجوي والطقس", "prompt": "الإشعاع الشمسي هو:", "options": ["الحرارة التي ينعكس بعضها عن سطح الأرض", "حركة الهواء من مناطق الضغط المرتفع إلى المنخفض", "بخار الماء الموجود في الغلاف الجوي", "الطاقة الشمسية التي تصل إلى كوكب ما"], "answer": 3},
+{"section": "الدرس الأول: الغلاف الجوي والطقس", "prompt": "لماذا تكون درجة الحرارة في مدينة الرياض أعلى منها في مدينة موسكو في اليوم نفسه؟", "options": ["لأن الرياض أقرب إلى الشمس من موسكو", "لأن أشعة الشمس تصل إلى خط الاستواء والمناطق القريبة منه عمودية تقريبًا، فتتركز الطاقة في مساحة صغيرة", "لأن الهواء في موسكو أكثر رطوبة", "لأن موسكو تقع في نصف الكرة الجنوبي"], "answer": 1},
+{"section": "الدرس الأول: الغلاف الجوي والطقس", "prompt": "أي جهاز يُستخدم لقياس سرعة الرياح؟", "options": ["البارومتر", "الأنيمومتر", "دوارة الرياح", "مقياس المطر"], "answer": 1},
+{"section": "الدرس الأول: الغلاف الجوي والطقس", "prompt": "في أثناء النهار يهب نسيم البحر:", "options": ["من البحر إلى اليابسة", "من اليابسة إلى البحر", "من الوادي إلى الجبل", "من الجبل إلى الوادي"], "answer": 0},
+
+{"section": "الدرس الثاني: الغيوم والهطول", "prompt": "تتشكل الغيوم عندما:", "options": ["ترتفع درجة حرارة الهواء فيتمدد", "تسقط قطرات المطر وتتبخر قبل وصولها إلى الأرض", "يرتفع بخار الماء ويبرد، فتقل حركة جزيئاته وتتكثف على دقائق الغبار", "تهب الرياح العالمية فوق المحيطات"], "answer": 2},
+{"section": "الدرس الثاني: الغيوم والهطول", "prompt": "الغيوم التي تتشكل عند أعلى ارتفاع في الغلاف الجوي، وتتكون غالبًا من بلورات متجمدة، هي الغيوم:", "options": ["الريشية", "الركامية", "الطبقية", "الضباب"], "answer": 0},
+{"section": "الدرس الثاني: الغيوم والهطول", "prompt": "الضباب هو:", "options": ["غيوم تتشكل على ارتفاعات عالية", "نوع من الهطول السائل", "طبقة من طبقات الغلاف الجوي", "غيوم تتشكل بالقرب من سطح الأرض"], "answer": 3},
+{"section": "الدرس الثاني: الغيوم والهطول", "prompt": "يتكون البرد غالبًا مرافقًا لـ:", "options": ["نسيم البحر", "الضباب", "العواصف الرعدية", "العواصف الرملية"], "answer": 2},
+{"section": "الدرس الثاني: الغيوم والهطول", "prompt": "أي أنواع الهطول يحدث عندما تعبر قطرات المطر طبقة هواء قريبة من سطح الأرض درجة حرارتها أقل من درجة تجمد الماء؟", "options": ["الثلج", "المطر المتجمد", "البرد", "الضباب"], "answer": 1},
+{"section": "الدرس الثاني: الغيوم والهطول", "prompt": "كيف يتكون الثلج؟", "options": ["يتحول بخار الماء في الغيمة إلى بلورات جليد مباشرة عند انخفاض درجة حرارة الهواء", "تتجمد قطرات المطر عند عبورها طبقة هواء باردة قرب سطح الأرض", "تتراكم حبات البرد بعضها فوق بعض", "يتكثف بخار الماء على دقائق الغبار"], "answer": 0},
+{"section": "الدرس الثاني: الغيوم والهطول", "prompt": "الغيوم الركامية هي غيوم:", "options": ["رقيقة تتكون من بلورات جليد عند أعلى ارتفاع", "تتشكل بالقرب من سطح الأرض", "سميكة تتشكل على ارتفاعات متوسطة", "طبقات منخفضة تشبه السجادة الرمادية"], "answer": 2},
+{"section": "الدرس الثاني: الغيوم والهطول", "prompt": "الكتلة الهوائية هي:", "options": ["كتلة من الغيوم تتحرك مع الرياح", "طبقة من طبقات الغلاف الجوي", "منطقة واسعة من الهواء تمتاز بدرجة حرارة ورطوبة متشابهة في كل أجزائها", "رياح محلية محدودة المساحة"], "answer": 2},
+{"section": "الدرس الثاني: الغيوم والهطول", "prompt": "ماذا يحدث عندما تتحرك كتلة هوائية باردة نحو منطقة فيها كتلة هوائية دافئة؟", "options": ["يبقى الهواء البارد فوق الهواء الدافئ دون حركة", "لا يحدث أي تغير في الطقس", "يتبخر الماء ويتكون الضباب فقط", "يغوص الهواء البارد الكثيف تحت الهواء الدافئ فيرفعه، فيبرد ويتكثف بخار الماء وتتشكل الغيوم وربما الأمطار والثلوج"], "answer": 3},
+{"section": "الدرس الثاني: الغيوم والهطول", "prompt": "عادة ما يصاحب منطقة الضغط الجوي المنخفض:", "options": ["طقس جاف وصافٍ", "طقس غائم مع أمطار وأنواع مختلفة من الهطول", "رياح هادئة بلا غيوم", "ارتفاع في درجة الحرارة فقط"], "answer": 1},
+
+{"section": "الفصل الثامن · الدرس الأول: العواصف", "prompt": "تبدأ العاصفة الرعدية عندما:", "options": ["يهبط الهواء البارد بسرعة نحو سطح الأرض", "تتوقف الرياح عن الحركة في المنطقة", "يرتفع الهواء الدافئ الرطب إلى أعلى خلال تيارات صاعدة", "تنخفض نسبة بخار الماء في الهواء"], "answer": 2},
+{"section": "الفصل الثامن · الدرس الأول: العواصف", "prompt": "ما دور الجبهة الهوائية في تكوّن العاصفة الرعدية؟", "options": ["تمنع الهواء من الحركة", "ترفع درجة حرارة الغيوم", "تدفع الهواء الدافئ الرطب إلى أعلى، فيبرد ويتكثف بخار الماء ويبدأ الهطول", "تسحب الأمطار إلى أعلى"], "answer": 2},
+{"section": "الفصل الثامن · الدرس الأول: العواصف", "prompt": "توضّح إحدى النظريات أن البرق يحدث بسبب:", "options": ["احتكاك جسيمات الثلج وقطرات المطر في التيارات الهابطة بجسيمات التيارات الصاعدة، مما يشحنها بالكهرباء الساكنة", "اصطدام الغيمة بسطح الأرض", "تساقط حبات البرد على الأرض", "انخفاض درجة حرارة قمة العاصفة"], "answer": 0},
+{"section": "الفصل الثامن · الدرس الأول: العواصف", "prompt": "الرعد هو:", "options": ["وميض ضوئي يحدث في قمة العاصفة", "تفريغ للكهرباء الساكنة بين الغيمة والأرض", "صوت ينتج عن التمدد الفجائي العنيف للهواء الذي يسخّنه البرق", "صوت الرياح الهابطة في العاصفة"], "answer": 2},
+{"section": "الفصل الثامن · الدرس الأول: العواصف", "prompt": "يرفع البرق درجة حرارة الهواء المحيط به إلى:", "options": ["مثل درجة حرارة سطح الشمس", "خمسة أمثال درجة حرارة سطح الشمس", "ضعف درجة حرارة سطح الشمس", "مثل درجة حرارة سطح الأرض"], "answer": 1},
+{"section": "الفصل الثامن · الدرس الأول: العواصف", "prompt": "تنشأ العواصف الثلجية في المملكة العربية السعودية عندما تلتقي:", "options": ["كتلتان دافئتان ورطبتان فوق البحر الأحمر", "كتلة هوائية جافة قادمة من الصحراء بكتلة رطبة قادمة من الخليج العربي", "كتلتان باردتان إحداهما من الشمال والأخرى من بحر العرب", "كتلة هوائية باردة قادمة من شرق أوروبا عبر جزيرة قبرص بجبهة هوائية دافئة قادمة من الهند عبر بحر العرب"], "answer": 3},
+{"section": "الفصل الثامن · الدرس الأول: العواصف", "prompt": "يكون تركيز العواصف الرملية الشتوية–الربيعية في المملكة عادة في شهري:", "options": ["يونيو ويوليو", "سبتمبر وأكتوبر", "أبريل ومايو", "نوفمبر وديسمبر"], "answer": 2},
+{"section": "الفصل الثامن · الدرس الأول: العواصف", "prompt": "تصبح الغيمة ذات الشكل القمعي إعصارًا قمعيًا عندما:", "options": ["يبدأ المطر في الهطول", "تتكوّن قمة العاصفة", "يلامس طرفها الأرض", "تقل سرعة الرياح فيها"], "answer": 2},
+{"section": "الفصل الثامن · الدرس الأول: العواصف", "prompt": "تتحول العاصفة المدارية إلى إعصار حلزوني عندما تزيد سرعة الرياح فيها على:", "options": ["٥٠ كم في الساعة", "٩٩ كم في الساعة", "١١٩ كم في الساعة", "٥٠٠ كم في الساعة"], "answer": 2},
+{"section": "الفصل الثامن · الدرس الأول: العواصف", "prompt": "عين الإعصار الحلزوني هي:", "options": ["حافة الإعصار حيث تكون الرياح أشد ما يمكن", "مركز الإعصار، وفيه ضغط جوي منخفض وجو هادئ بلا هطول ولا رياح", "منطقة الضغط الجوي المرتفع في وسط الإعصار", "الغيوم الحلزونية المحيطة بالإعصار"], "answer": 1},
+
+{"section": "الفصل الثامن · الدرس الثاني: المناخ", "prompt": "المناخ هو:", "options": ["حالة الجو في وقت قصير", "متوسط الطقس في مكان ما خلال فترة زمنية طويلة", "المطر النازل في يوم واحد", "سرعة الرياح في طبقة التروبوسفير"], "answer": 1},
+{"section": "الفصل الثامن · الدرس الثاني: المناخ", "prompt": "أي العبارات الآتية يصف الطقس لا المناخ؟", "options": ["هطل المطر هذا الصباح ثم صَحا الجو", "متوسط هطول الأمطار في المدينة نحو ١٠٠ مم في السنة", "الصيف في المنطقة حار وجاف كل عام", "شتاء المرتفعات بارد"], "answer": 0},
+{"section": "الفصل الثامن · الدرس الثاني: المناخ", "prompt": "التغير المناخي هو:", "options": ["تغير في الطقس ليوم واحد", "تغير مؤثر وطويل المدى في معدل حالة الطقس يحدث لمنطقة معينة", "تغير في عدد طبقات الغلاف الجوي", "تغير في اتجاه الرياح ساعة ثم يعود"], "answer": 1},
+{"section": "الفصل الثامن · الدرس الثاني: المناخ", "prompt": "ما أكبر مؤثر في مناخ المنطقة؟", "options": ["الرياح", "دوائر العرض", "نوع النبات", "القرب من الجبال"], "answer": 1},
+{"section": "الفصل الثامن · الدرس الثاني: المناخ", "prompt": "كلما ارتفع المكان عن سطح البحر:", "options": ["زادت حرارته", "زاد برده", "لم يتغير مناخه", "زادت رطوبته فقط"], "answer": 1},
+{"section": "الفصل الثامن · الدرس الثاني: المناخ", "prompt": "لماذا يكون مناخ الساحل أعدل من مناخ المناطق الداخلية؟", "options": ["لأن الماء يسخن ويبرد أبطأ من اليابسة", "لأن الساحل أقرب إلى الشمس", "لأن الرياح تتوقف على الساحل", "لأن الأمطار لا تسقط على السواحل"], "answer": 0},
+{"section": "الفصل الثامن · الدرس الثاني: المناخ", "prompt": "التيار المائي الدافئ الذي يمر بساحل يجعل مناخه:", "options": ["باردًا جافًا", "حارًا رطبًا وأمطاره أكثر", "باردًا رطبًا", "حارًا جافًا"], "answer": 1},
+{"section": "الفصل الثامن · الدرس الثاني: المناخ", "prompt": "ظل المطر هو:", "options": ["الجانب المواجه للريح من الجبل، وفيه المطر غزير", "الجانب غير المواجه للريح من الجبل، وفيه الجو حار جاف", "منطقة الضغط المنخفض في وسط الإعصار", "طبقة من الغيوم قريبة من سطح الأرض"], "answer": 1},
+{"section": "الفصل الثامن · الدرس الثاني: المناخ", "prompt": "في أي منطقة مناخية تقع المملكة العربية السعودية؟", "options": ["المنطقة القطبية", "المنطقة المعتدلة", "المنطقة المدارية", "المنطقة الباردة"], "answer": 2},
+{"section": "الفصل الثامن · الدرس الثاني: المناخ", "prompt": "أكثر غازات الدفيئة وجودًا في الهواء هو:", "options": ["الأوزون", "بخار الماء", "ثاني أكسيد الكربون", "النيتروجين"], "answer": 1}
+];
+
+const LETTERS = ['أ', 'ب', 'ج', 'د'];
+const DIGITS = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
+
+const ar = (value) => String(value).replace(/\d/g, (digit) => DIGITS[Number(digit)]);
+
+function verdict(score, total) {
+    const share = score / total;
+    if (share === 1) return 'كل الإجابات صح. الوحدة الرابعة عندك تمام.';
+    if (share >= 0.85) return 'نتيجة ممتازة. راجع الأسئلة القليلة اللي غلطت فيها وخلاص.';
+    if (share >= 0.6) return 'شغل حلو. راجع الدروس اللي غلطت فيها، وبعدها أعد النموذج من جديد.';
+    return 'يلا نراجع الدروس سوا، وبعدها أعد النموذج تاني.';
+}
+
+const SECTIONS = [];
+QUESTIONS.forEach((question, position) => {
+    let section = SECTIONS.find((item) => item.name === question.section);
+    if (!section) { section = { name: question.section, positions: [] }; SECTIONS.push(section); }
+    section.positions.push(position);
+});
+
+const total = QUESTIONS.length;
+let stage = 'start';
+let index = 0;
+let picked = null;
+let answers = [];
+
+const app = document.getElementById('app');
+const intro = document.getElementById('intro');
+
+function scoreNow() {
+    return answers.reduce((count, answer, position) => count + (answer === QUESTIONS[position].answer ? 1 : 0), 0);
+}
+
+function sectionScore(section) {
+    return section.positions.reduce((count, position) => count + (answers[position] === QUESTIONS[position].answer ? 1 : 0), 0);
+}
+
+function renderStart() {
+    return '<p class="exam-badge">نموذج اختبار</p>'
+        + '<p class="exam-lead">اختر إجابة واحدة لكل سؤال، وتعرف على طول إذا كانت صح ولا غلط. في الآخر تشوف نتيجتك من ٤٠، وتقدر تراجع كل سؤال وإجابته الصحيحة.</p>'
+        + '<button type="button" class="exam-primary" data-act="begin">ابدأ النموذج</button>';
+}
+
+function renderPlay() {
+    const question = QUESTIONS[index];
+    const score = scoreNow();
+    const done = picked === null ? 0 : 1;
+    const percent = ((index + done) / total) * 100;
+    let options = '';
+    for (let i = 0; i < question.options.length; i++) {
+        const isAnswer = i === question.answer;
+        const isPicked = i === picked;
+        let state = '';
+        if (picked !== null) state = isAnswer ? ' is-correct' : (isPicked ? ' is-wrong' : ' is-muted');
+        let mark = '';
+        if (picked !== null && isAnswer) mark = '<span class="exam-mark" aria-hidden="true">✓</span>';
+        if (picked !== null && isPicked && !isAnswer) mark = '<span class="exam-mark" aria-hidden="true">✕</span>';
+        options += '<button type="button" class="exam-option' + state + '" data-act="pick" data-option="' + i + '" aria-pressed="' + (isPicked ? 'true' : 'false') + '">'
+            + '<span class="exam-letter" aria-hidden="true">' + LETTERS[i] + '</span>'
+            + '<span class="exam-option-text">' + question.options[i] + '</span>'
+            + mark
+            + '</button>';
+    }
+
+    let feedback = '<p class="exam-hint">اختر إجابة واحدة.</p>';
+    if (picked !== null && picked === question.answer) feedback = '<p class="exam-good">إجابة صحيحة.</p>';
+    if (picked !== null && picked !== question.answer) feedback = '<p class="exam-bad">الإجابة الصحيحة: ' + LETTERS[question.answer] + ' · ' + question.options[question.answer] + '</p>';
+
+    const next = picked === null ? '' : '<button type="button" class="exam-primary" data-act="next">'
+        + (index + 1 >= total ? 'شوف نتيجتك' : 'السؤال التالي') + '</button>';
+
+    return '<div class="exam-progress">'
+        + '<div class="exam-progress-line">'
+        + '<span class="exam-count">السؤال ' + ar(index + 1) + ' من ' + ar(total) + '</span>'
+        + '<span class="exam-score-live">صح: ' + ar(score) + '</span>'
+        + '</div>'
+        + '<div class="exam-bar" role="img" aria-label="السؤال ' + ar(index + 1) + ' من ' + ar(total) + '">'
+        + '<span class="exam-bar-fill" style="width: ' + percent + '%"></span>'
+        + '</div>'
+        + '</div>'
+        + '<p class="exam-section">' + question.section + '</p>'
+        + '<div class="exam-question"><span class="exam-chip" aria-hidden="true">' + ar(index + 1) + '</span>'
+        + '<h2 class="exam-prompt">' + question.prompt + '</h2></div>'
+        + '<div class="exam-options">' + options + '</div>'
+        + '<div class="exam-feedback" aria-live="polite">' + feedback + '</div>'
+        + next;
+}
+
+function creditBlock() {
+    return '<div class="exam-credit">'
+        + '<p class="exam-credit-name">من إعداد ريم محمود</p>'
+        + '<p class="exam-credit-line">مدرّسة علوم · المنهج السعودي للابتدائي</p>'
+        + '<p class="exam-source">الأسئلة كلها على الوحدة الرابعة «الطقس»: الفصل السابع نماذج الطقس والفصل الثامن العواصف والمناخ، من كتاب العلوم للصف الخامس الابتدائي.</p>'
+        + '</div>';
+}
+
+function renderDone() {
+    const score = scoreNow();
+    const percent = Math.round((score / total) * 100);
+    let dots = '';
+    for (let i = 0; i < total; i++) {
+        const right = answers[i] === QUESTIONS[i].answer;
+        dots += '<span class="exam-dot ' + (right ? 'is-right' : 'is-wrong') + '" title="السؤال ' + ar(i + 1) + '"></span>';
+    }
+    let sections = '';
+    SECTIONS.forEach((section) => {
+        sections += '<li><span>' + section.name + '</span><b>' + ar(sectionScore(section)) + ' / ' + ar(section.positions.length) + '</b></li>';
+    });
+    return '<p class="exam-badge">نتيجتك</p>'
+        + '<p class="exam-total"><b>' + ar(score) + '</b><span> من ' + ar(total) + '</span></p>'
+        + '<p class="exam-percent">' + ar(percent) + '٪</p>'
+        + '<p class="exam-verdict">' + verdict(score, total) + '</p>'
+        + '<ul class="exam-sections">' + sections + '</ul>'
+        + '<div class="exam-dots" aria-label="إجاباتك على الأسئلة">' + dots + '</div>'
+        + '<button type="button" class="exam-primary" data-act="review">راجع إجاباتك</button>'
+        + '<button type="button" class="exam-secondary" data-act="begin">أعد النموذج</button>'
+        + creditBlock();
+}
+
+function renderReview() {
+    const wrong = total - scoreNow();
+    let items = '';
+    for (let i = 0; i < total; i++) {
+        const question = QUESTIONS[i];
+        const answer = answers[i];
+        const right = answer === question.answer;
+        let rows = '';
+        if (right) {
+            rows += '<div class="exam-row is-correct">'
+                + '<span class="exam-row-letter" aria-hidden="true">' + LETTERS[question.answer] + '</span>'
+                + '<span>' + question.options[question.answer] + '</span>'
+                + '<span class="exam-row-tag">إجابتك ✓</span>'
+                + '</div>';
+        } else {
+            rows += '<div class="exam-row is-wrong">'
+                + '<span class="exam-row-letter" aria-hidden="true">' + LETTERS[answer] + '</span>'
+                + '<span>' + question.options[answer] + '</span>'
+                + '<span class="exam-row-tag">إجابتك ✕</span>'
+                + '</div>';
+            rows += '<div class="exam-row is-correct">'
+                + '<span class="exam-row-letter" aria-hidden="true">' + LETTERS[question.answer] + '</span>'
+                + '<span>' + question.options[question.answer] + '</span>'
+                + '<span class="exam-row-tag">الصحيحة</span>'
+                + '</div>';
+        }
+        items += '<div class="exam-item' + (right ? '' : ' is-wrong') + '">'
+            + '<div class="exam-item-head"><span class="exam-item-num" aria-hidden="true">' + ar(i + 1) + '</span>'
+            + '<p class="exam-item-q">' + question.prompt + '</p></div>'
+            + '<p class="exam-item-section">' + question.section + '</p>'
+            + '<div class="exam-item-rows">' + rows + '</div>'
+            + '</div>';
+    }
+    return '<p class="exam-badge">مراجعة الإجابات</p>'
+        + '<div class="exam-review-head"><h2>سؤال بسؤال</h2>'
+        + '<span class="exam-review-count">' + (wrong === 0 ? 'مفيش ولا غلطة' : 'غلطت في ' + ar(wrong) + (wrong === 1 ? ' سؤال' : ' أسئلة')) + '</span></div>'
+        + '<button type="button" class="exam-secondary" data-act="done">رجوع للنتيجة</button>'
+        + items
+        + '<button type="button" class="exam-primary" data-act="begin">أعد النموذج</button>';
+}
+
+function render() {
+    intro.hidden = stage !== 'start';
+    if (stage === 'start') app.innerHTML = renderStart();
+    else if (stage === 'play') app.innerHTML = renderPlay();
+    else if (stage === 'done') app.innerHTML = renderDone();
+    else app.innerHTML = renderReview();
+    window.scrollTo(0, 0);
+}
+
+app.addEventListener('click', (event) => {
+    const button = event.target.closest('button[data-act]');
+    if (!button) return;
+    const action = button.dataset.act;
+    if (action === 'begin') {
+        stage = 'play';
+        index = 0;
+        picked = null;
+        answers = [];
+    } else if (action === 'pick') {
+        if (picked !== null) return;
+        picked = Number(button.dataset.option);
+        answers[index] = picked;
+    } else if (action === 'next') {
+        if (picked === null) return;
+        if (index + 1 >= total) {
+            stage = 'done';
+        } else {
+            index += 1;
+            picked = null;
+        }
+    } else if (action === 'review') {
+        stage = 'review';
+    } else if (action === 'done') {
+        stage = 'done';
+    }
+    render();
+});
+
+render();
+</script>
+</body>
+</html>
